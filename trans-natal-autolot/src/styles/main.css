@@ -1,0 +1,278 @@
+/* Google Fonts imported in index.html: Barlow Condensed, Inter, Montserrat */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg-base: #07080b;
+  --color-bg-card: #0f131a;
+  --color-bg-card-hover: #161c27;
+  --color-border-subtle: rgba(255, 255, 255, 0.08);
+  --color-border-metallic: rgba(203, 213, 225, 0.22);
+  --color-border-yellow: rgba(255, 184, 0, 0.35);
+  --color-accent-yellow: #ffb800;
+  --color-accent-yellow-hover: #e5a700;
+  --color-accent-gold: #f59e0b;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--color-bg-base);
+  color: #f8fafc;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overflow-x: hidden;
+  background-color: #07080b;
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(255, 184, 0, 0.09) 0%, transparent 60%),
+    radial-gradient(circle at 100% 40%, rgba(203, 213, 225, 0.04) 0%, transparent 50%),
+    radial-gradient(circle at 0% 80%, rgba(255, 184, 0, 0.06) 0%, transparent 50%);
+  min-height: 100vh;
+}
+
+/* Headings with automotive font */
+h1, h2, h3, .font-heading {
+  font-family: 'Barlow Condensed', 'Montserrat', -apple-system, sans-serif;
+  letter-spacing: 0.03em;
+}
+
+/* Metallic gradient text utility */
+.text-metallic {
+  background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 45%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-metallic-silver {
+  background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 40%, #94a3b8 80%, #64748b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-metallic-gold {
+  background: linear-gradient(135deg, #fff3b0 0%, #ffb800 45%, #d97706 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Yellow accent glow utility */
+.glow-yellow-sm {
+  box-shadow: 0 0 15px -3px rgba(255, 184, 0, 0.35);
+}
+
+.glow-yellow-md {
+  box-shadow: 0 0 25px -4px rgba(255, 184, 0, 0.45);
+}
+
+/* Metallic Border Effect */
+.metallic-border {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-clip: padding-box;
+}
+
+.metallic-border:hover {
+  border-color: rgba(255, 184, 0, 0.45);
+}
+
+/* Honeycomb & Carbon micro texture */
+.carbon-pattern {
+  background-image: 
+    linear-gradient(45deg, rgba(255, 255, 255, 0.015) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255, 255, 255, 0.015) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.015) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.015) 75%);
+  background-size: 8px 8px;
+  background-position: 0 0, 0 4px, 4px -4px, -4px 0px;
+}
+
+.hex-pattern {
+  background-color: #07080b;
+  background-image: 
+    radial-gradient(circle at 50% 50%, rgba(255, 184, 0, 0.03) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07080b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #171d27;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ffb800;
+}
+
+/* Selection */
+::selection {
+  background-color: #ffb800;
+  color: #000000;
+}
+
+/* Pulse animation for Open Status Badge */
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.15);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Gentle Ken Burns background zoom for Intro and Hero */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1.02);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1.02);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 22s ease-in-out infinite;
+}
+
+/* Ambient radial orb float */
+@keyframes floatOrb {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) scale(1.06);
+    opacity: 0.7;
+  }
+}
+
+.animate-float-orb {
+  animation: floatOrb 8s ease-in-out infinite;
+}
+
+/* Clean fade-in + slide up */
+@keyframes fadeUpSoft {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUpSoft 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out both;
+}
+
+/* Scroll-triggered selective subtle lift (never hides sections at opacity: 0) */
+@keyframes sectionReveal {
+  from {
+    opacity: 0.72;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-section {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-section.is-visible {
+  animation: sectionReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Button sheen sweep on hover */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+
+.btn-sheen:hover::after {
+  left: 140%;
+}
+
+/* Architectural subtle grid pattern */
+.grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(255, 184, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 184, 0, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Section depth card */
+.tna-card-lift {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.32s ease;
+}
+
+.tna-card-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.85), 0 0 24px -8px rgba(255, 184, 0, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-float-orb,
+  .animate-fade-up,
+  .animate-pulse-glow {
+    animation: none !important;
+  }
+  .reveal-section {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
